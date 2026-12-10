@@ -5,10 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0D0E1B" />
   <title>เช็กชื่อปาร์ตี้ปีใหม่ รพ.สตึก 2570</title>
+  <!-- Preconnect to speed up GAS API & Fonts on mobile networks -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+  <link rel="dns-prefetch" href="https://script.google.com" />
+  <link rel="dns-prefetch" href="https://script.googleusercontent.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=VtvSwno_xKSPM_7bQtcTzi1WAMMFL2bkuch1Y40VVmaOg0mpj35tKITRuK7VO4JgUQjWsMeaNErbtkWXJ_1_wA5soCwCbiEGVddjphGkdw3sNrUHhSl8XVAGG8nIbQPaBq_cNJkbERSPSbaj6VTNSa8KYnzvtWlop_uEci-tEmm8xHi1GFOzDWJMQu_KBuvu2iblsPh76NrY8lysobQedq4cIhaZ8GvaUrF79JP_XH3oIigaWdEqaBrNfle__P5NfHftyU-nypH6474Nlgk7ot4NUW6yjPxSfXxUv1-nYv19SzJv-_rSJTRPFVa9FU97" charset="UTF-8"></script><style>
+  <!-- Trimmed Google Fonts (4 weights only for faster mobile paint) -->
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=UQp8w2L2q-K16SuWfekMzpydg-73Y3rgpqAeP0b1ghxFPicwIIKus44WU1DhWZM6c-0DSzOAOJCLXM4vP3i5E62hYLoenAMdAMJ44sgbItG0vdKcS2e4g1PfSF8m1SnCS60mix0hgnzKLlXpZhKjRv8YcVb123Z3Lpd0neldUGGOhfTmgdzZTOVQqp0PM9PSb23aSg683Dde6D5daDqleT1LOSU81Cc3jwwcG3b_vElklGuSHZIkcUzCzLeaoU9gA6esxwSwzT9Yy1LPYH-LoCxm85XmIXcDJSJNlW98mMYW1Yqs1WwCe04zUYnGxOUv" charset="UTF-8"></script><style>
     :root {
       --bg-dark: #0D0E1B;
       --bg-card: #17192E;
@@ -27,9 +33,6 @@
       --radius-md: 14px;
       --radius-sm: 10px;
       --shadow-y2k: 4px 4px 0px #000000;
-      --shadow-lime: 4px 4px 0px #C8FF00;
-      --shadow-pink: 4px 4px 0px #FF3B9A;
-      --shadow-cyan: 4px 4px 0px #00F0FF;
     }
 
     * {
@@ -106,8 +109,8 @@
     .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -133,7 +136,7 @@
       border: 1.5px solid var(--border);
       color: var(--text-main);
       border-radius: 12px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-family: 'Kanit', sans-serif;
       font-size: 12px;
       display: inline-flex;
@@ -143,14 +146,35 @@
       transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
-    .btn-icon:active {
-      transform: translateY(2px);
+    .btn-icon:active { transform: translateY(2px); }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.syncing {
+      background: var(--cyan);
+      animation: pulseDot 0.9s ease-in-out infinite;
+    }
+
+    .sync-dot.offline {
+      background: var(--amber);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(0.85); opacity: 0.5; }
+      50% { transform: scale(1.25); opacity: 1; }
     }
 
     .hero-title {
       font-size: 22px;
       line-height: 1.2;
-      font-weight: 800;
+      font-weight: 700;
       background: linear-gradient(90deg, #FFFFFF 0%, #D9FF54 55%, #00F0FF 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -220,16 +244,8 @@
       font-family: 'Kanit', sans-serif;
     }
 
-    .power-label {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .power-count {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--lime);
-    }
+    .power-label { font-size: 13px; color: var(--text-sub); }
+    .power-count { font-size: 15px; font-weight: 700; color: var(--lime); }
 
     .progress-track {
       width: 100%;
@@ -304,10 +320,7 @@
       margin-bottom: 12px;
     }
 
-    .search-box {
-      position: relative;
-      margin-bottom: 10px;
-    }
+    .search-box { position: relative; margin-bottom: 10px; }
 
     .search-icon {
       position: absolute;
@@ -331,10 +344,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .search-box .input-field {
-      padding-left: 40px;
-      padding-right: 38px;
-    }
+    .search-box .input-field { padding-left: 40px; padding-right: 38px; }
 
     .input-field:focus, .select-field:focus, .textarea-field:focus {
       border-color: var(--cyan);
@@ -368,10 +378,7 @@
       margin-bottom: 10px;
     }
 
-    .select-field {
-      font-size: 14px;
-      padding: 9px 10px;
-    }
+    .select-field { font-size: 14px; padding: 9px 10px; }
 
     .chip-row {
       display: flex;
@@ -412,6 +419,37 @@
       margin: 4px 4px 10px;
     }
 
+    /* Skeleton Shimmer Cards (Instant First Paint) */
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .skel-lines { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+
+    .skel-bar {
+      height: 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #1E223F 25%, #2B315A 50%, #1E223F 75%);
+      background-size: 200% 100%;
+      animation: skelShimmer 1.2s ease-in-out infinite;
+    }
+
+    .skel-bar.sm { height: 10px; width: 62%; }
+    .skel-pill { width: 78px; height: 28px; border-radius: 999px; }
+
+    @keyframes skelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
     /* Staff Card */
     .staff-list {
       display: flex;
@@ -430,7 +468,7 @@
       gap: 10px;
       cursor: pointer;
       box-shadow: 3px 3px 0 #000;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
     .staff-card:active {
@@ -442,10 +480,7 @@
     .staff-card.status-ot { border-color: rgba(0, 240, 255, 0.55); }
     .staff-card.status-no { border-color: rgba(155, 107, 255, 0.5); }
 
-    .staff-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .staff-info { min-width: 0; flex: 1; }
 
     .staff-name {
       font-family: 'Kanit', sans-serif;
@@ -512,16 +547,8 @@
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
 
-    .btn-primary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #000;
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
+    .btn-primary:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     .btn-secondary {
       width: 100%;
@@ -540,32 +567,10 @@
       gap: 6px;
     }
 
-    .btn-pink {
-      background: var(--pink);
-      color: #fff;
-      border-color: #000;
-      box-shadow: 4px 4px 0 #000;
-    }
-
-    .btn-cyan {
-      background: var(--cyan);
-      color: #08121A;
-      border-color: #000;
-      box-shadow: 4px 4px 0 #000;
-    }
-
-    .btn-danger {
-      background: rgba(255, 77, 109, 0.18);
-      color: #FF8DA1;
-      border: 1.5px solid var(--red);
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 10px;
-    }
+    .btn-pink { background: var(--pink); color: #fff; border-color: #000; box-shadow: 4px 4px 0 #000; }
+    .btn-cyan { background: var(--cyan); color: #08121A; border-color: #000; box-shadow: 4px 4px 0 #000; }
+    .btn-danger { background: rgba(255, 77, 109, 0.18); color: #FF8DA1; border: 1.5px solid var(--red); }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 12px; border-radius: 10px; }
 
     /* Bento Grid (Squad Leaderboard) */
     .bento-grid {
@@ -589,24 +594,9 @@
       border-color: var(--pink);
     }
 
-    .bento-label {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 4px;
-    }
-
-    .bento-val {
-      font-family: 'Kanit', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .bento-sub {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+    .bento-label { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; }
+    .bento-val { font-family: 'Kanit', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.1; }
+    .bento-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
 
     /* Dept Card */
     .dept-card {
@@ -623,38 +613,17 @@
       background: linear-gradient(155deg, rgba(200, 255, 0, 0.08) 0%, var(--bg-card) 48%);
     }
 
-    .dept-header {
-      padding: 13px;
-      cursor: pointer;
-    }
-
-    .dept-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .dept-title {
-      font-family: 'Kanit', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .dept-group {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .dept-header { padding: 13px; cursor: pointer; }
+    .dept-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .dept-title { font-family: 'Kanit', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .dept-group { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
     .fire-badge {
       background: linear-gradient(90deg, #FF3B9A, #FFB800);
       color: #090A14;
       font-family: 'Kanit', sans-serif;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       border: 1.5px solid #000;
@@ -668,43 +637,11 @@
       50% { transform: scale(1.04); }
     }
 
-    .pct-badge {
-      font-family: 'Kanit', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cyan);
-      white-space: nowrap;
-    }
-
-    .dept-bar {
-      height: 8px;
-      background: #0B0C17;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 7px;
-    }
-
-    .dept-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--lime));
-      border-radius: 999px;
-    }
-
-    .dept-counts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-sub);
-    }
-
-    .dept-body {
-      display: none;
-      border-top: 1.5px dashed var(--border);
-      padding: 12px 13px;
-      background: rgba(0, 0, 0, 0.22);
-    }
-
+    .pct-badge { font-family: 'Kanit', sans-serif; font-size: 13px; font-weight: 700; color: var(--cyan); white-space: nowrap; }
+    .dept-bar { height: 8px; background: #0B0C17; border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+    .dept-bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--lime)); border-radius: 999px; }
+    .dept-counts { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--text-sub); }
+    .dept-body { display: none; border-top: 1.5px dashed var(--border); padding: 12px 13px; background: rgba(0, 0, 0, 0.22); }
     .dept-card.expanded .dept-body { display: block; }
 
     .mini-member {
@@ -756,13 +693,7 @@
     }
 
     .nav-btn .nav-ico { font-size: 19px; line-height: 1; }
-
-    .nav-btn.active {
-      background: var(--bg-card-2);
-      color: var(--lime);
-      border-color: var(--lime);
-      box-shadow: 2px 2px 0 #000;
-    }
+    .nav-btn.active { background: var(--bg-card-2); color: var(--lime); border-color: var(--lime); box-shadow: 2px 2px 0 #000; }
 
     /* Modals & Bottom Sheets */
     .modal-backdrop {
@@ -777,19 +708,9 @@
       padding: 12px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeBg 0.18s ease;
-    }
-
-    .modal-backdrop.center-modal {
-      align-items: center;
-    }
-
-    @keyframes fadeBg {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-backdrop.open { display: flex; animation: fadeBg 0.18s ease; }
+    .modal-backdrop.center-modal { align-items: center; }
+    @keyframes fadeBg { from { opacity: 0; } to { opacity: 1; } }
 
     .sheet-modal {
       width: 100%;
@@ -809,23 +730,8 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .btn-close {
-      background: #25294B;
-      color: #fff;
-      border: 1.5px solid var(--border);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .btn-close { background: #25294B; color: #fff; border: 1.5px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; }
 
     .identity-box {
       background: rgba(200, 255, 0, 0.08);
@@ -835,32 +741,12 @@
       margin-bottom: 14px;
     }
 
-    .identity-warn {
-      font-family: 'Kanit', sans-serif;
-      font-size: 11.5px;
-      color: var(--lime);
-      margin-bottom: 3px;
-    }
-
-    .identity-name {
-      font-family: 'Kanit', sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .identity-meta {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
+    .identity-warn { font-family: 'Kanit', sans-serif; font-size: 11.5px; color: var(--lime); margin-bottom: 3px; }
+    .identity-name { font-family: 'Kanit', sans-serif; font-size: 19px; font-weight: 700; color: #fff; }
+    .identity-meta { font-size: 13px; color: var(--text-sub); }
 
     /* Choice Cards */
-    .choice-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 14px;
-    }
+    .choice-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
 
     .choice-card {
       background: #101224;
@@ -886,17 +772,8 @@
       flex-shrink: 0;
     }
 
-    .choice-card .c-title {
-      font-family: 'Kanit', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .choice-card .c-desc {
-      font-size: 12.5px;
-      color: var(--text-sub);
-    }
+    .choice-card .c-title { font-family: 'Kanit', sans-serif; font-size: 16px; font-weight: 700; color: #fff; }
+    .choice-card .c-desc { font-size: 12.5px; color: var(--text-sub); }
 
     .choice-card.selected[data-val="เข้าร่วมงานเลี้ยงปีใหม่"] {
       background: rgba(200, 255, 0, 0.14);
@@ -916,13 +793,7 @@
       box-shadow: 3px 3px 0 var(--cyan);
     }
 
-    .field-label {
-      display: block;
-      font-family: 'Kanit', sans-serif;
-      font-size: 13.5px;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
+    .field-label { display: block; font-family: 'Kanit', sans-serif; font-size: 13.5px; color: var(--text-sub); margin-bottom: 6px; }
 
     /* Digital Pass Card */
     .ticket-card {
@@ -936,123 +807,26 @@
       color: #090A14;
     }
 
-    .ticket-join {
-      background: linear-gradient(135deg, #D8FF4D 0%, #6BF5FF 52%, #FF77C8 100%);
-    }
+    .ticket-join { background: linear-gradient(135deg, #D8FF4D 0%, #6BF5FF 52%, #FF77C8 100%); }
+    .ticket-ot { background: linear-gradient(135deg, #00F0FF 0%, #7C9BFF 55%, #D3A8FF 100%); }
+    .ticket-no { background: linear-gradient(135deg, #E2D5FF 0%, #B49BFF 60%, #94BFFF 100%); }
 
-    .ticket-ot {
-      background: linear-gradient(135deg, #00F0FF 0%, #7C9BFF 55%, #D3A8FF 100%);
-    }
-
-    .ticket-no {
-      background: linear-gradient(135deg, #E2D5FF 0%, #B49BFF 60%, #94BFFF 100%);
-    }
-
-    .ticket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .ticket-tag {
-      background: #090A14;
-      color: var(--lime);
-      font-family: 'Kanit', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.6px;
-    }
-
-    .ticket-id {
-      font-family: 'Kanit', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255,255,255,0.55);
-      padding: 3px 9px;
-      border-radius: 8px;
-    }
-
-    .ticket-name {
-      font-family: 'Kanit', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin-bottom: 4px;
-    }
-
-    .ticket-dept {
-      font-size: 13.5px;
-      font-weight: 700;
-      opacity: 0.82;
-      margin-bottom: 12px;
-    }
-
-    .ticket-divider {
-      border-top: 2px dashed rgba(9, 10, 20, 0.35);
-      margin: 12px 0;
-    }
-
-    .ticket-status-pill {
-      display: inline-block;
-      background: #090A14;
-      color: #fff;
-      font-family: 'Kanit', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 6px 13px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-    }
-
-    .ticket-info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .ticket-preview-img {
-      width: 100%;
-      border-radius: 16px;
-      border: 2px solid var(--border);
-      display: none;
-      margin-top: 10px;
-    }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ticket-tag { background: #090A14; color: var(--lime); font-family: 'Kanit', sans-serif; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.6px; }
+    .ticket-id { font-family: 'Kanit', sans-serif; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.55); padding: 3px 9px; border-radius: 8px; }
+    .ticket-name { font-family: 'Kanit', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; }
+    .ticket-dept { font-size: 13.5px; font-weight: 600; opacity: 0.82; margin-bottom: 12px; }
+    .ticket-divider { border-top: 2px dashed rgba(9, 10, 20, 0.35); margin: 12px 0; }
+    .ticket-status-pill { display: inline-block; background: #090A14; color: #fff; font-family: 'Kanit', sans-serif; font-size: 14px; font-weight: 700; padding: 6px 13px; border-radius: 12px; margin-bottom: 8px; }
+    .ticket-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; font-weight: 600; }
+    .ticket-preview-img { width: 100%; border-radius: 16px; border: 2px solid var(--border); display: none; margin-top: 10px; }
 
     /* Admin Styling */
-    .admin-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .admin-tab-btn {
-      background: #121427;
-      color: var(--text-sub);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 6px;
-      font-family: 'Kanit', sans-serif;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    .admin-tab-btn.active {
-      background: var(--pink);
-      color: #fff;
-      border-color: #000;
-      box-shadow: 2px 2px 0 #000;
-      font-weight: 700;
-    }
-
+    .admin-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .admin-tab-btn { background: #121427; color: var(--text-sub); border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 6px; font-family: 'Kanit', sans-serif; font-size: 12.5px; cursor: pointer; }
+    .admin-tab-btn.active { background: var(--pink); color: #fff; border-color: #000; box-shadow: 2px 2px 0 #000; font-weight: 700; }
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
-
     .form-group { margin-bottom: 12px; }
 
     .switch-row {
@@ -1067,64 +841,20 @@
       margin-bottom: 12px;
     }
 
-    .toggle-switch {
-      position: relative;
-      width: 52px;
-      height: 30px;
-      flex-shrink: 0;
-    }
+    .toggle-switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; inset: 0; background: #353B66; border-radius: 999px; cursor: pointer; transition: 0.2s; border: 1.5px solid #000; }
+    .toggle-slider::before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 2.5px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .toggle-switch input:checked + .toggle-slider { background: var(--lime); }
+    .toggle-switch input:checked + .toggle-slider::before { transform: translateX(21px); background: #090A14; }
 
-    .toggle-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+    .log-item { background: #101224; border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px; }
 
-    .toggle-slider {
-      position: absolute;
-      inset: 0;
-      background: #353B66;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.2s;
-      border: 1.5px solid #000;
-    }
-
-    .toggle-slider::before {
-      content: "";
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      left: 3px;
-      top: 2.5px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-
-    .toggle-switch input:checked + .toggle-slider {
-      background: var(--lime);
-    }
-
-    .toggle-switch input:checked + .toggle-slider::before {
-      transform: translateX(21px);
-      background: #090A14;
-    }
-
-    .log-item {
-      background: #101224;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 7px;
-      font-size: 12.5px;
-    }
-
-    /* Loading & Toast */
+    /* Blocking Overlay (ONLY used for explicit destructive Admin actions, NOT initial page load) */
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(13, 14, 27, 0.9);
+      background: rgba(13, 14, 27, 0.85);
       backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
@@ -1137,8 +867,8 @@
     .loading-overlay.hidden { display: none; }
 
     .spinner {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border: 4px solid rgba(255,255,255,0.12);
       border-top-color: var(--lime);
       border-right-color: var(--pink);
@@ -1170,12 +900,7 @@
     .toast.show { transform: translateX(-50%) translateY(0); }
     .toast.error { border-color: var(--red); color: #FFD0D9; }
 
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 85;
-    }
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 85; }
 
     .empty-state {
       text-align: center;
@@ -1191,10 +916,10 @@
 <body>
   <canvas id="confettiCanvas"></canvas>
 
-  <!-- Loading Overlay -->
-  <div id="loadingOverlay" class="loading-overlay">
+  <!-- Loading Overlay (hidden by default — never blocks initial paint) -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
     <div class="spinner"></div>
-    <div id="loadingText" class="font-display" style="font-size:15px;color:var(--lime);">กำลังเชื่อมต่อฐานข้อมูล รพ.สตึก...</div>
+    <div id="loadingText" class="font-display" style="font-size:15px;color:var(--lime);">กำลังดำเนินการ...</div>
   </div>
 
   <!-- Toast -->
@@ -1205,7 +930,10 @@
     <header class="hero-card">
       <div class="hero-top">
         <span class="y2k-pill">⚡ SATUEK SQUAD 2570</span>
-        <button id="btnRefresh" class="btn-icon" type="button" onclick="loadData(true)">🔄 รีเฟรชยอด</button>
+        <button id="btnRefresh" class="btn-icon" type="button" onclick="loadData(true)">
+          <span id="syncDot" class="sync-dot syncing"></span>
+          <span id="syncText">กำลังซิงก์...</span>
+        </button>
       </div>
       <h1 id="heroTitle" class="hero-title">งานเลี้ยงปีใหม่ รพ.สตึก 2570</h1>
       <div class="hero-meta">
@@ -1268,7 +996,14 @@
         <span style="font-size:12px;color:var(--cyan);">แตะที่ชื่อเพื่อลงทะเบียน</span>
       </div>
 
-      <div id="staffList" class="staff-list"></div>
+      <div id="staffList" class="staff-list">
+        <!-- Skeleton cards for instant first paint -->
+        <div class="skeleton-card"><div class="skel-lines"><div class="skel-bar" style="width:58%"></div><div class="skel-bar sm"></div></div><div class="skel-bar skel-pill"></div></div>
+        <div class="skeleton-card"><div class="skel-lines"><div class="skel-bar" style="width:72%"></div><div class="skel-bar sm"></div></div><div class="skel-bar skel-pill"></div></div>
+        <div class="skeleton-card"><div class="skel-lines"><div class="skel-bar" style="width:50%"></div><div class="skel-bar sm"></div></div><div class="skel-bar skel-pill"></div></div>
+        <div class="skeleton-card"><div class="skel-lines"><div class="skel-bar" style="width:66%"></div><div class="skel-bar sm"></div></div><div class="skel-bar skel-pill"></div></div>
+        <div class="skeleton-card"><div class="skel-lines"><div class="skel-bar" style="width:54%"></div><div class="skel-bar sm"></div></div><div class="skel-bar skel-pill"></div></div>
+      </div>
       <div id="showMoreWrap" style="margin-top:12px;display:none;">
         <button class="btn-secondary" type="button" onclick="showAllStaff()">⬇️ แสดงรายชื่อทั้งหมด</button>
       </div>
@@ -1280,7 +1015,7 @@
         <div class="bento-box span-2">
           <div class="bento-label">🔥 หน่วยงานที่ลงชื่อครบ 100% แล้ว</div>
           <div id="bentoFullSquad" class="bento-val c-lime">0 / 0 แผนก</div>
-          <div id="bentoPendingTotal" class="bento-sub">เหลืออีก 0 คนที่ยังไม่ได้แจ้งความประสงค์</div>
+          <div id="bentoPendingTotal" class="bento-sub">กำลังโหลดข้อมูล...</div>
         </div>
         <div class="bento-box">
           <div class="bento-label">🎉 ยอดร่วมงานเลี้ยง</div>
@@ -1506,7 +1241,7 @@
 
         <div class="form-group">
           <label class="field-label" for="modalNote">📝 หมายเหตุ (ไม่บังคับ)</label>
-          <textarea id="modalNote" class="textarea-field" rows="2" maxlength="300" placeholder="ฝากข้อความถึงเพื่อนร่วมงาน/ผู้จัดงาน"></textarea>
+          <textarea id="modalNote" class="textarea-field" rows="2" maxlength="300" placeholder="เช่น ฝากข้อความถึงเพื่อนร่วมงาน/ผู้จัดงาน"></textarea>
         </div>
 
         <button id="btnSubmitRsvp" class="btn-primary" type="button" onclick="submitRsvp()">🚀 ยืนยันคำตอบ</button>
@@ -1554,13 +1289,15 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION: Google Apps Script Web App URL (Production)
+    // CONFIGURATION: Google Apps Script Web App URL (Production - Fast Edition)
     // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbzzpFOFtjMS1-n2eTwNTz26bG2h_SSKGI6iSpC5MyJqkpuBQZZsEEmGA_oo0-Dvm5czxw/exec';
+    const LOCAL_CACHE_KEY = 'satuek_ny2570_cache_v2';
 
-    // Global App State
     const STATE = {
       staff: [],
+      hasLoadedOnce: false,
+      isSyncing: false,
       settings: {
         deadline_date: '',
         is_open: true,
@@ -1586,24 +1323,34 @@
     const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
     // =========================================================================
-    // INITIALIZATION
+    // INITIALIZATION (STALE-WHILE-REVALIDATE: INSTANT PAINT)
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       bindEvents();
+
       if (STATE.adminPin) {
-        // Verify stored pin silently or show unlocked view
         document.getElementById('adminLoginBox').style.display = 'none';
         document.getElementById('adminDashboard').style.display = 'block';
       }
+
+      // 1) Hydrate instantly from localStorage if available (~0.05s)
+      const hydrated = hydrateFromLocalCache();
+      if (hydrated) {
+        renderAll();
+      }
+
+      // 2) Fetch fresh compact data silently in the background
       loadData(false);
     });
 
     function bindEvents() {
       const searchInput = document.getElementById('searchInput');
+      let searchDebounce = null;
       searchInput.addEventListener('input', () => {
         document.getElementById('btnClearSearch').classList.toggle('show', searchInput.value.length > 0);
         STATE.showAllFlag = false;
-        renderStaffList();
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(renderStaffList, 60);
       });
 
       document.getElementById('groupFilter').addEventListener('change', () => {
@@ -1642,34 +1389,130 @@
     }
 
     // =========================================================================
-    // API LAYER
+    // LOCAL STORAGE CACHE + COMPACT PAYLOAD INFLATOR
+    // =========================================================================
+    function inflateStaffPayload(data) {
+      // Compact v2 format: data.d (dictionaries) + data.r (compact rows)
+      if (data && data.fmt === 'compact' && data.d && Array.isArray(data.r)) {
+        const P = data.d.p || [];
+        const DP = data.d.dp || [];
+        const G = data.d.g || [];
+        const S = data.d.s || [];
+        return data.r.map(row => ({
+          emp_id: String(row[0] ?? ''),
+          fullname: String(row[1] ?? ''),
+          position: P[row[2]] || '',
+          dept_name: DP[row[3]] || '',
+          group_name: G[row[4]] || '',
+          status: (row.length > 5 && row[5] !== '' && row[5] !== null && row[5] !== undefined) ? (S[row[5]] || '') : '',
+          note: row.length > 6 ? String(row[6] || '') : '',
+          updated_at: row.length > 7 ? String(row[7] || '') : '',
+          edit_count: row.length > 8 ? (Number(row[8]) || 0) : 0
+        }));
+      }
+      // Legacy v1 fallback: data.staff
+      return Array.isArray(data && data.staff) ? data.staff : [];
+    }
+
+    function saveLocalCache() {
+      try {
+        const snapshot = {
+          savedAt: Date.now(),
+          settings: STATE.settings,
+          surveyOpen: STATE.surveyOpen,
+          closedReason: STATE.closedReason,
+          deadlineIso: STATE.deadlineIso,
+          serverOffsetMs: STATE.serverOffsetMs,
+          staff: STATE.staff
+        };
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(snapshot));
+      } catch (e) {
+        // Ignore storage quota / private mode errors
+      }
+    }
+
+    function hydrateFromLocalCache() {
+      try {
+        const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+        if (!raw) return false;
+        const snap = JSON.parse(raw);
+        if (!snap || !Array.isArray(snap.staff) || snap.staff.length === 0) return false;
+
+        STATE.staff = snap.staff;
+        STATE.settings = Object.assign({}, STATE.settings, snap.settings || {});
+        STATE.surveyOpen = Boolean(snap.surveyOpen);
+        STATE.closedReason = snap.closedReason || null;
+        STATE.deadlineIso = snap.deadlineIso || null;
+        STATE.serverOffsetMs = Number(snap.serverOffsetMs) || 0;
+        STATE.hasLoadedOnce = true;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setSyncBadge(mode, text) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncText');
+      dot.classList.remove('syncing', 'offline');
+      if (mode === 'syncing') dot.classList.add('syncing');
+      if (mode === 'offline') dot.classList.add('offline');
+      label.textContent = text;
+    }
+
+    function shortNowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    // =========================================================================
+    // API LAYER (COMPACT GET + NON-BLOCKING SYNC)
     // =========================================================================
     async function loadData(forceRefresh = false) {
-      showLoading(forceRefresh ? 'กำลังรีเฟรชยอดล่าสุด...' : 'กำลังโหลดรายชื่อชาว รพ.สตึก...');
+      if (STATE.isSyncing) return;
+      STATE.isSyncing = true;
+      setSyncBadge('syncing', forceRefresh ? 'รีเฟรช...' : 'กำลังซิงก์...');
+
       try {
-        const url = forceRefresh ? `${API_URL}?refresh=1&_t=${Date.now()}` : `${API_URL}?_t=${Date.now()}`;
+        const params = ['fmt=compact', '_t=' + Date.now()];
+        if (forceRefresh) params.push('refresh=1');
+        const url = `${API_URL}?${params.join('&')}`;
+
         const res = await fetch(url, { method: 'GET', redirect: 'follow' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'โหลดข้อมูลไม่สำเร็จ');
 
-        STATE.staff = Array.isArray(data.staff) ? data.staff : [];
+        STATE.staff = inflateStaffPayload(data);
         STATE.settings = Object.assign({}, STATE.settings, data.settings || {});
         STATE.surveyOpen = Boolean(data.survey_open);
         STATE.closedReason = data.closed_reason || null;
         STATE.deadlineIso = data.deadline_iso || null;
+        STATE.hasLoadedOnce = true;
 
         if (data.server_now_iso) {
           STATE.serverOffsetMs = new Date(data.server_now_iso).getTime() - Date.now();
         }
 
+        saveLocalCache();
         renderAll();
-        if (forceRefresh) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อย! ⚡');
+        setSyncBadge('live', `อัปเดต ${shortNowTime()}`);
+        if (forceRefresh) showToast('อัปเดตยอดล่าสุดเรียบร้อย! ⚡');
       } catch (err) {
         console.error(err);
-        showToast('เชื่อมต่อไม่สำเร็จ: ' + err.message, true);
+        setSyncBadge('offline', 'ลองใหม่ ↻');
+        if (!STATE.hasLoadedOnce) {
+          document.getElementById('resultCount').textContent = 'เชื่อมต่อไม่สำเร็จ';
+          document.getElementById('staffList').innerHTML = `
+            <div class="empty-state">
+              ⚠️ โหลดข้อมูลไม่สำเร็จ (${escHtml(err.message)})<br>
+              <button class="btn-primary" style="margin-top:12px;" type="button" onclick="loadData(true)">🔄 ลองเชื่อมต่อใหม่</button>
+            </div>`;
+        } else {
+          showToast('ซิงก์ไม่สำเร็จ แสดงข้อมูลแคชล่าสุดแทน', true);
+        }
       } finally {
-        hideLoading();
+        STATE.isSyncing = false;
       }
     }
 
@@ -1702,11 +1545,12 @@
     function computeStats() {
       const total = STATE.staff.length;
       let join = 0, no = 0, ot = 0;
-      STATE.staff.forEach(s => {
-        if (s.status === 'เข้าร่วมงานเลี้ยงปีใหม่') join++;
-        else if (s.status === 'ไม่เข้าร่วมงานเลี้ยง') no++;
-        else if (s.status === 'อยู่เวรนอกเวลา(OT)') ot++;
-      });
+      for (let i = 0; i < total; i++) {
+        const st = STATE.staff[i].status;
+        if (st === 'เข้าร่วมงานเลี้ยงปีใหม่') join++;
+        else if (st === 'ไม่เข้าร่วมงานเลี้ยง') no++;
+        else if (st === 'อยู่เวรนอกเวลา(OT)') ot++;
+      }
       const responded = join + no + ot;
       const pending = total - responded;
       const pct = total > 0 ? Math.round((responded / total) * 100) : 0;
@@ -1841,6 +1685,8 @@
     }
 
     function renderStaffList() {
+      if (!STATE.hasLoadedOnce) return;
+
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const g = document.getElementById('groupFilter').value;
       const d = document.getElementById('deptFilter').value;
@@ -1870,7 +1716,7 @@
       }
 
       const isFiltered = Boolean(q || g || d || sf !== 'all');
-      const limit = (STATE.showAllFlag || isFiltered) ? matched.length : 45;
+      const limit = (STATE.showAllFlag || isFiltered) ? matched.length : 40;
       const visible = matched.slice(0, limit);
 
       listEl.innerHTML = visible.map(s => `
@@ -1935,6 +1781,8 @@
     }
 
     function renderSquadLeaderboard() {
+      if (!STATE.hasLoadedOnce) return;
+
       const st = computeStats();
       const depts = buildDeptStats();
       const fullCount = depts.filter(d => d.isFull).length;
@@ -2050,7 +1898,6 @@
       document.getElementById('modalExistingPassWrap').style.display = staff.status ? 'block' : 'none';
       document.getElementById('modalNote').value = staff.note || '';
 
-      // Highlight selected choice
       document.querySelectorAll('#choiceStack .choice-card').forEach(card => {
         card.classList.toggle('selected', card.dataset.val === STATE.selectedChoice);
       });
@@ -2110,22 +1957,23 @@
         if (!res.ok) {
           if (res.code === 'SURVEY_CLOSED') {
             STATE.surveyOpen = false;
+            saveLocalCache();
             renderHeroAndStats();
           }
           throw new Error(res.error || 'บันทึกไม่สำเร็จ');
         }
 
-        // Update local state immediately
         const idx = STATE.staff.findIndex(s => String(s.emp_id) === String(res.record.emp_id));
         if (idx !== -1) {
           STATE.staff[idx] = res.record;
         }
 
+        saveLocalCache();
         closeRsvpModal();
         renderAll();
+        setSyncBadge('live', `อัปเดต ${shortNowTime()}`);
         showToast('บันทึกคำตอบเรียบร้อยแล้ว! 🎉');
 
-        // Show Digital Pass + Confetti
         openTicketModal(res.record, true);
       } catch (err) {
         showToast(err.message, true);
@@ -2206,23 +2054,19 @@
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      // Dark outer background
       ctx.fillStyle = '#0D0E1B';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle grid
       ctx.strokeStyle = 'rgba(255,255,255,0.05)';
       ctx.lineWidth = 1;
       for (let x = 0; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      // Card Shadow
       const cx = 64, cy = 80, cw = W - 128, ch = H - 160;
       roundRectPath(ctx, cx + 14, cy + 14, cw, ch, 40);
       ctx.fillStyle = '#000000';
       ctx.fill();
 
-      // Card Gradient Background
       const grad = ctx.createLinearGradient(cx, cy, cx + cw, cy + ch);
       let tagText = 'VIP PARTY PASS 2570';
       let statusDisplay = 'เข้าร่วมงานเลี้ยงปีใหม่';
@@ -2255,7 +2099,6 @@
       ctx.strokeStyle = '#090A14';
       ctx.stroke();
 
-      // Top Badge Pill
       roundRectPath(ctx, cx + 44, cy + 48, 340, 56, 28);
       ctx.fillStyle = '#090A14';
       ctx.fill();
@@ -2263,7 +2106,6 @@
       ctx.font = '700 24px Kanit, sans-serif';
       ctx.fillText(tagText, cx + 74, cy + 84);
 
-      // ID Pill
       roundRectPath(ctx, cx + cw - 170, cy + 50, 126, 52, 18);
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.fill();
@@ -2271,24 +2113,20 @@
       ctx.font = '700 24px Kanit, sans-serif';
       ctx.fillText('#' + String(staff.emp_id).padStart(3, '0'), cx + cw - 142, cy + 84);
 
-      // Event Title
       ctx.fillStyle = 'rgba(9,10,20,0.75)';
       ctx.font = '700 28px Kanit, sans-serif';
       ctx.fillText(STATE.settings.event_title || 'งานเลี้ยงปีใหม่ รพ.สตึก 2570', cx + 48, cy + 166);
 
-      // Staff Fullname
       ctx.fillStyle = '#090A14';
-      ctx.font = '800 54px Kanit, sans-serif';
+      ctx.font = '700 54px Kanit, sans-serif';
       let yCursor = wrapCanvasText(ctx, staff.fullname, cx + 48, cy + 245, cw - 96, 66);
 
-      // Dept & Position
       ctx.fillStyle = 'rgba(9,10,20,0.82)';
       ctx.font = '600 28px Sarabun, sans-serif';
       yCursor = wrapCanvasText(ctx, `${staff.dept_name}`, cx + 48, yCursor + 20, cw - 96, 38);
-      ctx.font = '500 24px Sarabun, sans-serif';
+      ctx.font = '400 24px Sarabun, sans-serif';
       yCursor = wrapCanvasText(ctx, `${staff.position} (${staff.group_name})`, cx + 48, yCursor + 8, cw - 96, 34);
 
-      // Dashed Divider
       const divY = Math.max(yCursor + 46, cy + 470);
       ctx.save();
       ctx.setLineDash([14, 12]);
@@ -2300,7 +2138,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Status Box
       roundRectPath(ctx, cx + 48, divY + 42, cw - 96, 84, 22);
       ctx.fillStyle = '#090A14';
       ctx.fill();
@@ -2308,12 +2145,10 @@
       ctx.font = '700 34px Kanit, sans-serif';
       ctx.fillText(statusDisplay, cx + 80, divY + 95);
 
-      // Cheer text
       ctx.fillStyle = '#090A14';
       ctx.font = '600 26px Sarabun, sans-serif';
       ctx.fillText(subCheer, cx + 52, divY + 172);
 
-      // Note if any
       let infoY = divY + 235;
       if (staff.note) {
         ctx.fillStyle = 'rgba(9,10,20,0.85)';
@@ -2321,30 +2156,26 @@
         infoY = wrapCanvasText(ctx, 'หมายเหตุ: ' + staff.note, cx + 52, infoY, cw - 104, 34) + 32;
       }
 
-      // Event Info Footer Box
       const boxY = cy + ch - 210;
       roundRectPath(ctx, cx + 44, boxY, cw - 88, 128, 22);
       ctx.fillStyle = 'rgba(255,255,255,0.48)';
       ctx.fill();
       ctx.fillStyle = '#090A14';
-      ctx.font = '700 24px Sarabun, sans-serif';
+      ctx.font = '600 24px Sarabun, sans-serif';
       ctx.fillText('กำหนดการ: ' + (STATE.settings.event_date_text || 'รอประกาศ'), cx + 70, boxY + 48);
       ctx.fillText('สถานที่: ' + (STATE.settings.event_location || 'รอประกาศ'), cx + 70, boxY + 94);
 
-      // Timestamp
       ctx.fillStyle = 'rgba(9,10,20,0.68)';
       ctx.font = '600 20px Sarabun, sans-serif';
       ctx.fillText('Satuek Hospital NY2570 · บันทึกเมื่อ ' + (staff.updated_at || '-'), cx + 50, cy + ch - 34);
 
       const dataUrl = canvas.toDataURL('image/png');
 
-      // Show preview image for LINE In-App Browser fallback
       const img = document.getElementById('ticketPreviewImg');
       img.src = dataUrl;
       img.style.display = 'block';
       document.getElementById('ticketSaveHint').style.display = 'block';
 
-      // Trigger download for standard browsers
       const a = document.createElement('a');
       a.href = dataUrl;
       a.download = `SatuekNY2570_Pass_${staff.emp_id}.png`;
@@ -2482,6 +2313,7 @@
         STATE.closedReason = res.closed_reason || null;
         STATE.deadlineIso = res.deadline_iso || null;
 
+        saveLocalCache();
         renderHeroAndStats();
         startCountdownTimer();
         showToast('บันทึกการตั้งค่าระบบเรียบร้อย! ⚙️');
@@ -2520,6 +2352,7 @@
         if (!res.ok) throw new Error(res.error || 'เพิ่มรายชื่อไม่สำเร็จ');
 
         STATE.staff.push(res.record);
+        saveLocalCache();
         document.getElementById('addFullname').value = '';
         document.getElementById('addPosition').value = '';
         renderAll();
@@ -2534,7 +2367,7 @@
 
     function renderAdminStaffList() {
       const listEl = document.getElementById('adminStaffList');
-      if (!listEl) return;
+      if (!listEl || !STATE.hasLoadedOnce) return;
       const q = (document.getElementById('adminSearchInput').value || '').trim().toLowerCase();
 
       const matched = STATE.staff.filter(s => {
@@ -2573,6 +2406,7 @@
 
         const s = STATE.staff.find(x => String(x.emp_id) === String(empId));
         if (s) { s.status = ''; s.note = ''; s.updated_at = ''; s.edit_count = 0; }
+        saveLocalCache();
         renderAll();
         showToast(`รีเซ็ตคำตอบของ "${fullname}" แล้ว`);
       } catch (err) {
@@ -2590,6 +2424,7 @@
         if (!res.ok) throw new Error(res.error || 'ลบไม่สำเร็จ');
 
         STATE.staff = STATE.staff.filter(x => String(x.emp_id) !== String(empId));
+        saveLocalCache();
         renderAll();
         showToast(`ลบ "${fullname}" ออกจากระบบแล้ว`);
       } catch (err) {
@@ -2682,7 +2517,7 @@
     }
 
     function showLoading(msg) {
-      document.getElementById('loadingText').textContent = msg || 'กำลังโหลด...';
+      document.getElementById('loadingText').textContent = msg || 'กำลังดำเนินการ...';
       document.getElementById('loadingOverlay').classList.remove('hidden');
     }
 
@@ -2723,7 +2558,7 @@
       canvas.height = window.innerHeight;
 
       const colors = ['#C8FF00', '#FF3B9A', '#00F0FF', '#FFB800', '#9B6BFF', '#FFFFFF'];
-      const particles = Array.from({ length: 90 }, () => ({
+      const particles = Array.from({ length: 85 }, () => ({
         x: canvas.width * (0.2 + Math.random() * 0.6),
         y: canvas.height * 0.35,
         vx: (Math.random() - 0.5) * 14,
